@@ -11,6 +11,8 @@ import { Kbd } from "./ui";
 const NAV = [
   { href: "/", label: "Today" },
   { href: "/log", label: "Log" },
+  { href: null, label: "Stats", title: "v0.4 再做" },
+  { href: "/settings", label: "Settings" },
 ];
 
 export function TopBar({ me, onLogAttempt }: { me?: MeResponse; onLogAttempt: () => void }) {
@@ -95,7 +97,18 @@ function CurrentNav() {
 function Nav({ pathname }: { pathname: string | null }) {
   return (
     <nav className="flex grow gap-1" aria-label="主导航">
-      {NAV.map(({ href, label }) => {
+      {NAV.map(({ href, label, title }) => {
+        if (href === null) {
+          return (
+            <span
+              key={label}
+              className="cursor-default rounded-lg px-3.5 py-2 text-sm font-medium text-faint"
+              title={title}
+            >
+              {label}
+            </span>
+          );
+        }
         const active = pathname === href;
         return (
           <Link
@@ -112,12 +125,6 @@ function Nav({ pathname }: { pathname: string | null }) {
           </Link>
         );
       })}
-      <span
-        className="cursor-default rounded-lg px-3.5 py-2 text-sm font-medium text-faint"
-        title="v0.4 再做"
-      >
-        Stats
-      </span>
     </nav>
   );
 }

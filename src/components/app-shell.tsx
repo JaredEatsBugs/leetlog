@@ -7,6 +7,7 @@ import type { ProblemDto } from "@/contracts/problems";
 import { ApiError, fetcher } from "./api";
 import { LogAttemptDialog } from "./log-attempt-dialog";
 import { SignIn } from "./sign-in";
+import { TimeZoneBanner } from "./time-zone-banner";
 import { TopBar } from "./top-bar";
 
 const MeContext = createContext<MeResponse | null>(null);
@@ -71,6 +72,7 @@ function Shell({ children }: { children: ReactNode }) {
     <MeContext.Provider value={me ?? null}>
       <LogAttemptContext.Provider value={openDialog}>
         <TopBar me={me} onLogAttempt={() => openDialog()} />
+        {me && <TimeZoneBanner me={me} />}
         {/* Always render the page, even before /api/me answers: pages show their own
             skeletons, and Next.js needs the segment in the prerendered shell to validate
             instant navigation. */}

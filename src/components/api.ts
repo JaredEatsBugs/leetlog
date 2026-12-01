@@ -2,6 +2,7 @@
 
 import { mutate } from "swr";
 import type { CreateAttemptRequest, CreateAttemptResponse } from "@/contracts/attempts";
+import type { MeResponse, UpdateMeRequest } from "@/contracts/me";
 
 // The web UI talks to the same REST API as the Chrome extension will.
 
@@ -35,4 +36,19 @@ export async function createAttempt(input: CreateAttemptRequest) {
   // Today, the log and search results all change; refetch everything under /api/.
   await mutate((key) => typeof key === "string" && key.startsWith("/api/"));
   return res.attempt;
+}
+
+export async function updateMe(input: UpdateMeRequest) {
+  const me = await request<MeResponse>("/api/me", {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+  // Days, streaks and review dates all depend on these settings; refetch everything.
+  await mutate((key) => typeof key === "string" && key.startsWith("/api/"));
+  return me;
+}
+
+/** The time zone of this browser, e.g. "Asia/Shanghai". */
+export function browserTimeZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
 }
