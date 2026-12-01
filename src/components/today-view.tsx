@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import useSWR from "swr";
 import type { TodayResponse } from "@/contracts/today";
@@ -112,14 +113,12 @@ export function TodayView() {
                       {problemNumber(r.problem.frontendId)}
                     </span>
                     <div className="min-w-0 grow">
-                      <a
-                        href={r.problem.url}
-                        target="_blank"
-                        rel="noreferrer"
+                      <Link
+                        href={`/problems/${r.problem.id}`}
                         className="block truncate text-[15px] font-semibold hover:text-brand"
                       >
                         {r.problem.title}
-                      </a>
+                      </Link>
                       <div className="mt-0.5 text-xs text-muted">
                         第 {r.reviewNumber} 次复习 · 上次{RESULT_LABEL[r.lastResult]} ·{" "}
                         {daysAgo(r.lastAttemptDay, data.today)}

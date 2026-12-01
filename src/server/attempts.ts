@@ -71,3 +71,12 @@ export async function allAttempts(userId: string): Promise<AttemptWithProblem[]>
     .innerJoin(problems, eq(problems.id, attempts.problemId))
     .where(eq(attempts.userId, userId));
 }
+
+/** All of a user's attempts at one problem, newest first. */
+export async function problemAttempts(userId: string, problemId: number): Promise<Attempt[]> {
+  return db
+    .select()
+    .from(attempts)
+    .where(and(eq(attempts.userId, userId), eq(attempts.problemId, problemId)))
+    .orderBy(desc(attempts.attemptedAt), desc(attempts.id));
+}

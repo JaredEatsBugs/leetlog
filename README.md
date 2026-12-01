@@ -14,9 +14,9 @@ A personal tracker for LeetCode / interview-prep check-ins: log what you solved,
 
 ## Status
 
-**Working now (local):** data model and migrations · business logic (day boundaries, streaks, review queue, heatmap) with unit tests · REST API · GitHub OAuth + local single-user mode · Today page, Log page and the log-attempt dialog.
+**Working now (local):** data model and migrations · business logic (day boundaries, streaks, review queue, heatmap) with unit tests · REST API · GitHub OAuth + local single-user mode · Today page, Log page, problem page and the log-attempt dialog.
 
-**Not done yet:** problem detail page · settings (daily goal, time zone) · stats page · Chrome extension · production deployment. GitHub sign-in is implemented but not yet tested end to end.
+**Not done yet:** settings (daily goal, time zone) · stats page · Chrome extension · production deployment. GitHub sign-in is implemented but not yet tested end to end.
 
 ## Roadmap
 
@@ -51,13 +51,14 @@ drizzle/       Generated SQL migrations
 
 ### API
 
-| Endpoint               | Description                                                               |
-| ---------------------- | ------------------------------------------------------------------------- |
-| `GET /api/me`          | Current user and settings                                                 |
-| `POST /api/attempts`   | Log an attempt, by catalog id or by describing a new problem              |
-| `GET /api/attempts`    | Attempts, newest first, cursor-paginated (`limit`, `cursor`, `problemId`) |
-| `GET /api/today`       | Everything the Today page needs: streak, review queue, this week, heatmap |
-| `GET /api/problems?q=` | Search the problem catalog by number, LeetCode URL, slug or title         |
+| Endpoint                | Description                                                               |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `GET /api/me`           | Current user and settings                                                 |
+| `POST /api/attempts`    | Log an attempt, by catalog id or by describing a new problem              |
+| `GET /api/attempts`     | Attempts, newest first, cursor-paginated (`limit`, `cursor`, `problemId`) |
+| `GET /api/today`        | Everything the Today page needs: streak, review queue, this week, heatmap |
+| `GET /api/problems?q=`  | Search the problem catalog by number, LeetCode URL, slug or title         |
+| `GET /api/problems/:id` | A problem with your attempts at it, stats and review status               |
 
 ## Quick start (local)
 

@@ -2,6 +2,7 @@
 
 import { signOut } from "next-auth/react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import type { MeResponse } from "@/contracts/me";
 import { Logo } from "./logo";
@@ -13,39 +14,17 @@ const NAV = [
 ];
 
 export function TopBar({ me, onLogAttempt }: { me?: MeResponse; onLogAttempt: () => void }) {
-  const pathname = usePathname();
-
   return (
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex max-w-[1160px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3.5 sm:px-6">
         <Link href="/" aria-label="LeetLog 首页">
           <Logo />
         </Link>
-        <nav className="flex grow gap-1" aria-label="主导航">
-          {NAV.map(({ href, label }) => {
-            const active = pathname === href;
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`rounded-lg px-3.5 py-2 text-sm ${
-                  active
-                    ? "bg-brand-soft font-semibold text-brand-strong"
-                    : "font-medium text-[#4b5563] hover:bg-page"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
-          <span
-            className="cursor-default rounded-lg px-3.5 py-2 text-sm font-medium text-faint"
-            title="v0.4 再做"
-          >
-            Stats
-          </span>
-        </nav>
+        {/* The current path is only known at request time on dynamic routes (/problems/[id]),
+            so the nav renders without a highlighted link in the prerendered shell. */}
+        <Suspense fallback={<Nav pathname={null} />}>
+          <CurrentNav />
+        </Suspense>
         {me && (
           <>
             <button
@@ -106,5 +85,39 @@ function Avatar({ me }: { me: MeResponse }) {
         </button>
       </div>
     </details>
+  );
+}
+
+function CurrentNav() {
+  return <Nav pathname={usePathname()} />;
+}
+
+function Nav({ pathname }: { pathname: string | null }) {
+  return (
+    <nav className="flex grow gap-1" aria-label="主导航">
+      {NAV.map(({ href, label }) => {
+        const active = pathname === href;
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={`rounded-lg px-3.5 py-2 text-sm ${
+              active
+                ? "bg-brand-soft font-semibold text-brand-strong"
+                : "font-medium text-[#4b5563] hover:bg-page"
+            }`}
+          >
+            {label}
+          </Link>
+        );
+      })}
+      <span
+        className="cursor-default rounded-lg px-3.5 py-2 text-sm font-medium text-faint"
+        title="v0.4 再做"
+      >
+        Stats
+      </span>
+    </nav>
   );
 }

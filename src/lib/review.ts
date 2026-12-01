@@ -33,11 +33,30 @@ export type ReviewItem = {
   lastAttemptDay: DayKey;
 };
 
+export type ReviewStatus = Omit<ReviewItem, "problemId" | "overdueDays">;
+
 /**
- * Problems due for review on or before `today`, most overdue first.
- * Only each problem's latest attempt decides whether it is due; earlier attempts
- * only count towards reviewNumber.
+ * Where one problem stands in the review cycle, from that problem's attempts (any order).
+ * null = never attempted, or the latest attempt was solved independently.
+ * Only the latest attempt decides; earlier attempts only count towards reviewNumber.
  */
+export function reviewStatus(
+  attempts: readonly ReviewAttempt[],
+  settings: DaySettings,
+): ReviewStatus | null {
+  if (attempts.length === 0) return null;
+  const list = [...attempts].sort((a, b) => a.attemptedAt.getTime() - b.attemptedAt.getTime());
+  const last = list[list.length - 1];
+  const lastAttemptDay = toDayKey(last.attemptedAt, settings);
+  const dueDay = nextReviewDay(last.result, lastAttemptDay);
+  if (dueDay === null) return null;
+
+  // Attempts since the problem first needed help are the reviews done so far.
+  const firstMiss = list.findIndex((a) => a.result !== "solo");
+  return { dueDay, reviewNumber: list.length - firstMiss, lastResult: last.result, lastAttemptDay };
+}
+
+/** Problems due for review on or before `today`, most overdue first. */
 export function reviewQueue(
   attempts: readonly ReviewAttempt[],
   today: DayKey,
@@ -52,21 +71,15 @@ export function reviewQueue(
 
   const items: ReviewItem[] = [];
   for (const [problemId, list] of byProblem) {
-    list.sort((a, b) => a.attemptedAt.getTime() - b.attemptedAt.getTime());
-    const last = list[list.length - 1];
-    const lastAttemptDay = toDayKey(last.attemptedAt, settings);
-    const dueDay = nextReviewDay(last.result, lastAttemptDay);
-    if (dueDay === null || dueDay > today) continue;
-
-    // Attempts since the problem first needed help are the reviews done so far.
-    const firstMiss = list.findIndex((a) => a.result !== "solo");
+    const status = reviewStatus(list, settings);
+    if (!status || status.dueDay > today) continue;
     items.push({
       problemId,
-      dueDay,
-      overdueDays: diffDays(dueDay, today),
-      reviewNumber: list.length - firstMiss,
-      lastResult: last.result,
-      lastAttemptDay,
+      dueDay: status.dueDay,
+      overdueDays: diffDays(status.dueDay, today),
+      reviewNumber: status.reviewNumber,
+      lastResult: status.lastResult,
+      lastAttemptDay: status.lastAttemptDay,
     });
   }
 

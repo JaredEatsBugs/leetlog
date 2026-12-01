@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { AttemptDto } from "@/contracts/attempts";
 import { problemNumber, RESULT_COLOR, RESULT_LABEL } from "./format";
 import { DifficultyBadge } from "./ui";
@@ -16,14 +17,12 @@ export function AttemptRow({
         {problemNumber(a.problem.frontendId)}
       </span>
       <div className="min-w-0 grow">
-        <a
-          href={a.problem.url}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          href={`/problems/${a.problem.id}`}
           className="block truncate text-[15px] font-semibold hover:text-brand"
         >
           {a.problem.title}
-        </a>
+        </Link>
         {a.notes && <div className="mt-0.5 truncate text-xs text-muted">{a.notes}</div>}
       </div>
       {showDifficulty && <DifficultyBadge difficulty={a.problem.difficulty} />}
