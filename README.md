@@ -2,7 +2,7 @@
 
 A personal tracker for LeetCode / interview-prep check-ins: log what you solved, keep your streak, and get the problems you struggled with back for review.
 
-> 🚧 **This project is still in progress.** v0.1 is being built right now — the core flow works locally, but features are missing, the API may still change, and there is no hosted version yet. See [Status](#status) and [Roadmap](#roadmap).
+> 🚧 **This project is still in progress.** v0.1 is done and the core flow works locally, but the API may still change and there is no hosted version yet. See [Status](#status) and [Roadmap](#roadmap).
 
 ## Features
 
@@ -10,6 +10,8 @@ A personal tracker for LeetCode / interview-prep check-ins: log what you solved,
 - **Streaks and a 20-week heatmap** — days are counted in your own time zone, and a new day starts at 4 am by default, so a 1 am solve still counts for "today".
 - **Spaced review** — problems you didn't solve on your own come back automatically: 3 days after needing a hint, 1 day after reading the solution. Solve it alone and it leaves the queue.
 - **Today page** — goal progress, review queue with one-click redo, what you did today, this week's solo-AC rate.
+- **Problem page** — every attempt at a problem with your notes, solo-AC count, fastest solo time and when it comes back for review.
+- **Settings** — daily goal, time zone and the hour your day starts; offers to switch when your browser is in a different time zone.
 - **Self-hostable** — single-user mode (`AUTH_MODE=local`) needs no login setup; GitHub sign-in is available for a shared deployment.
 
 ## Status
@@ -22,8 +24,8 @@ A personal tracker for LeetCode / interview-prep check-ins: log what you solved,
 
 | Version  | Scope                                                         | Status         |
 | -------- | ------------------------------------------------------------- | -------------- |
-| **v0.1** | Sign-in, log a problem manually, attempt list, heatmap/streak | 🚧 In progress |
-| v0.2     | Review queue polish, Today page refinements, settings         | Planned        |
+| v0.1     | Sign-in, log a problem manually, attempt list, heatmap/streak | ✅ Done        |
+| **v0.2** | Review queue polish, Today page refinements, settings         | 🚧 Partly done |
 | v0.3     | Chrome extension: one-click logging on LeetCode problem pages | Planned        |
 | v0.4     | Stats: coverage by topic and difficulty                       | Planned        |
 
