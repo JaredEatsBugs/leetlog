@@ -16,7 +16,7 @@ A personal tracker for LeetCode / interview-prep check-ins: log what you solved,
 
 **Working now (local):** data model and migrations · business logic (day boundaries, streaks, review queue, heatmap) with unit tests · REST API · GitHub OAuth + local single-user mode · Today page, Log page, problem page, settings and the log-attempt dialog.
 
-**Not done yet:** stats page · Chrome extension · production deployment. GitHub sign-in is implemented but not yet tested end to end.
+**Not done yet:** stats page · Chrome extension · production deployment.
 
 ## Roadmap
 

@@ -16,7 +16,7 @@ A personal LeetCode / interview-prep check-in tracker, also a portfolio project.
 
 - v0.1 step 0–1 done: deps installed, initial migration generated in `drizzle/` and applied to the local Docker Postgres (OrbStack), format / lint / typecheck / test pass.
 - v0.1 step 2 done: `src/lib/` has `day.ts` (user-day keys: timezone + day_start_hour), `streak.ts`, `review.ts` (review queue from attempts) and `heatmap.ts`, all with tests.
-- v0.1 step 3 done: Auth.js (`src/auth.ts`, GitHub, JWT sessions, OAuth tokens not stored) + `accounts` table. Route handlers get the user via `getCurrentUser()` in `src/server/current-user.ts` (local mode: auto-created user `local`). `GET /api/me`; shared API types live in `src/contracts/`. GitHub mode is verified only up to the redirect to GitHub (no real OAuth App yet).
+- v0.1 step 3 done: Auth.js (`src/auth.ts`, GitHub, JWT sessions, OAuth tokens not stored) + `accounts` table. Route handlers get the user via `getCurrentUser()` in `src/server/current-user.ts` (local mode: auto-created user `local`). `GET /api/me`; shared API types live in `src/contracts/`. GitHub sign-in verified end to end on 2026-12-02 with a local OAuth App (sign in, new user + account row with no tokens stored, sign out, sign in again reuses the account).
 - v0.1 step 4 done: `POST/GET /api/attempts` (keyset cursor pagination), `GET /api/today` (built by `summarizeToday()` in `src/lib/today.ts`), `GET /api/problems?q=` (number, URL, slug or title). Route handlers stay thin: Zod contracts in `src/contracts/`, DB access in `src/server/`, row → DTO mapping in `src/server/dto.ts`, error helpers in `src/server/http.ts`.
 - The shared problem catalog starts empty; problems are added when a client posts an attempt with `problem: {slug, title, difficulty, …}`. Decided 2026-11-24: no import from LeetCode for now. The catalog fills up through use, so the log-attempt modal must let the user type title / difficulty / tags when search finds nothing (the extension will send them from the LeetCode page).
 - v0.1 step 5 (first pass) done: Today page, Log page and the "记一道题" dialog (N to open, ⌘↵ to save), styled after the mockup with Tailwind tokens in `src/app/globals.css`. Pages are client components that read the REST API through SWR (`src/components/`), the same API the extension will use; `AppShell` handles sign-in (github mode) and the dialog. Not done yet: shadcn/ui.
@@ -34,8 +34,7 @@ A personal LeetCode / interview-prep check-in tracker, also a portfolio project.
 
 ### Next up
 
-- Not decided yet; ask the owner. Candidates: shadcn/ui, testing GitHub sign-in end to end, deployment. (The weak-topics card waits for v0.4, see above.)
-- GitHub sign-in has never been tested end to end: it needs a real GitHub OAuth App (callback `http://localhost:3000/api/auth/callback/github`), see `.env.example`.
+- v0.1 is functionally complete. Not decided yet; ask the owner. Candidates: deployment (Vercel + Neon, needs a second OAuth App for the production URL), shadcn/ui. (The weak-topics card waits for v0.4, see above.)
 
 ### Conventions
 
