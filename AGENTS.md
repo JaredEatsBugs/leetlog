@@ -28,7 +28,7 @@ A personal LeetCode / interview-prep check-in tracker, also a portfolio project.
 ### Decisions made (don't revisit without asking)
 
 - Review intervals are fixed: hint → +3 days, solution → +1 day, solo → leaves the queue. They do not grow with each review (2026-11-24).
-- No import of the LeetCode catalog for now; it fills up through use (2026-11-24).
+- No import of the LeetCode catalog for now; it fills up through use (2026-11-24). This includes per-problem lookups: a pasted URL only gives the slug, so the first time a problem is logged the user types its number and difficulty by hand. Looking it up through LeetCode's unofficial GraphQL API was offered and declined; the v0.3 extension will send these from the problem page (2026-12-01).
 - The CI annotation "Node.js 20 is deprecated" (actions/checkout, setup-node, pnpm/action-setup @v4) is left as is for now; the owner chose not to upgrade yet (2026-11-25).
 - Where the mockup differs from these rules, the rules win (e.g. the mockup's "solo → spot-check after 7 days" is not used; the weak-topics card waits for v0.4).
 
